@@ -1,0 +1,5 @@
+
+def {{modelo.get_nombre_vista_eliminar}}(request):
+    id=request.GET.get("id")
+    {{modelo.get_nombre_minuscula}} = {{modelo.get_nombre}}.objects.get(id=id).delete()
+    return JsonResponse({"exito":True})

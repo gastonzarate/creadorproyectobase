@@ -1,0 +1,418 @@
+[
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "No"
+    },
+    "pk": 1
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "TextInput"
+    },
+    "pk": 2
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "NumberInput"
+    },
+    "pk": 3
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "EmailInput"
+    },
+    "pk": 4
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "URLInput"
+    },
+    "pk": 5
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "PasswordInput"
+    },
+    "pk": 6
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "HiddenInput"
+    },
+    "pk": 7
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "DateInput"
+    },
+    "pk": 8
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "DateTimeInput"
+    },
+    "pk": 9
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "TimeInput"
+    },
+    "pk": 10
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "Textarea"
+    },
+    "pk": 11
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "CheckboxInput"
+    },
+    "pk": 12
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "Select"
+    },
+    "pk": 13
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "NullBooleanSelect"
+    },
+    "pk": 14
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "SelectMultiple"
+    },
+    "pk": 15
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "RadioSelect"
+    },
+    "pk": 16
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "SelectMultiple"
+    },
+    "pk": 17
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "CheckboxSelectMultiple"
+    },
+    "pk": 18
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "FileInput"
+    },
+    "pk": 19
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "ClearableFileInput"
+    },
+    "pk": 20
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "MultipleHiddenInput"
+    },
+    "pk": 21
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "SplitDateTimeWidget"
+    },
+    "pk": 22
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "SplitHiddenDateTimeWidget"
+    },
+    "pk": 23
+},
+{
+    "model": "home.inputvariable",
+    "fields": {
+        "nombre": "SelectDateWidget"
+    },
+    "pk": 24
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "AutoField",
+        "input":1
+    },
+    "pk": 1
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "BigAutoField",
+        "input":1
+    },
+    "pk": 2
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "BigIntegerField",
+        "input":3
+    },
+    "pk": 3
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "BinaryField",
+        "input":3
+    },
+    "pk": 4
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "BooleanField",
+        "input":12
+    },
+    "pk": 5
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "CharField",
+        "input":2
+    },
+    "pk": 6
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "DateField",
+        "input":8
+    },
+    "pk": 7
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "DateTimeField",
+        "input":9
+    },
+    "pk": 8
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "DecimalField",
+        "input":3
+    },
+    "pk": 9
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "DurationField",
+        "input":10
+    },
+    "pk": 10
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "EmailField",
+        "input":4
+    },
+    "pk": 11
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "FileField",
+        "input":19
+    },
+    "pk": 12
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "FilePathField",
+        "input":20
+    },
+    "pk": 13
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "FloatField",
+        "input":3
+    },
+    "pk": 14
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "ImageField",
+        "input":19
+    },
+    "pk": 15
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "IntegerField",
+        "input":3
+    },
+    "pk": 16
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "GenericIPAddressField",
+        "input":2
+    },
+    "pk": 17
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "NullBooleanField",
+        "input":12
+    },
+    "pk": 18
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "PositiveIntegerField",
+        "input":3
+    },
+    "pk": 19
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "PositiveSmallIntegerField",
+        "input":3
+    },
+    "pk": 20
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "SlugField",
+        "input":1
+    },
+    "pk": 22
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "SmallIntegerField",
+        "input":3
+    },
+    "pk": 23
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "TextField",
+        "input":2
+    },
+    "pk": 24
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "TimeField",
+        "input":10
+    },
+    "pk": 25
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "URLField",
+        "input":5
+    },
+    "pk": 26
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "UUIDField",
+        "input":1
+    },
+    "pk": 27
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "ForeignKey",
+        "input":13
+    },
+    "pk": 28
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "ManyToManyField",
+        "input":15
+    },
+    "pk": 29
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "OneToOneField",
+        "input":13
+    },
+    "pk": 30
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "OneToOneField",
+        "input":13
+    },
+    "pk": 30
+},
+{
+    "model": "home.tipovariable",
+    "fields": {
+        "nombre": "S3DirectField",
+        "input":1
+    },
+    "pk": 31
+}
+]

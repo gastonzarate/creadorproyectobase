@@ -1,0 +1,11 @@
+class {{modelo.get_nombre_formulario(forms.ModelForm):
+    class Meta:
+        model = {{modelo.get_nombre}}
+        fields = [{%for variable in modelo.get_variables%}'{{variable.get_nombre'}},{%endfor%}]
+        widgets = {
+        {%for variable in modelo.get_variables%}
+            {% if variable.tiene_widget %}
+            '{{variable.get_nombre}}': forms.{{variable.get_tipo.get_input}}(attrs={"class": "form-control"}),
+            {%endif%}
+        {%endfor%}
+        }

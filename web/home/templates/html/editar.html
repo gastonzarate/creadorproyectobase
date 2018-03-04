@@ -1,0 +1,16 @@
+{% templatetag openblock %}  extends '{{modelo.get_nombre_nuevo_html}}' {% templatetag closeblock %}
+
+{% templatetag openblock %}block here{% templatetag closeblock %}
+Editar {% templatetag openvariable %}{{modelo.get_nombre_minuscula}}{% templatetag closevariable %}
+{% templatetag openblock %}endblock{% templatetag closeblock %}
+
+{% templatetag openblock %}block list_here{% templatetag closeblock %}
+    <li>{{modelo.get_app.get_nombre_presentacion}}</li>
+    <li><a href="{% templatetag openblock %} url '{{modelo.get_name_url_lista}}' {% templatetag closeblock %}">Lista de {{modelo.get_nombre_plural}}</a></li>
+    <li>Editar {% templatetag openvariable %}{{modelo.get_nombre_minuscula}}{% templatetag closevariable %}</li>
+{% templatetag openblock %}endblock{% templatetag closeblock %}
+
+
+{% templatetag openblock %}block titulo {% templatetag closeblock %}Editar {{modelo.get_nombre_minuscula}}{% templatetag openblock %}endblock{% templatetag closeblock %}
+
+{% templatetag openblock %} block btn {% templatetag closeblock %}Guardar{% templatetag openblock %}endblock{% templatetag closeblock %}

@@ -1,0 +1,26 @@
+def {{modelo.get_nombre_vista_lista}}(request):
+    return render(request, "lista_{{modelo.get_nombre_plural}}.html", {"{{modelo.get_nombre_plural()}}": {{modelo.get_nombre}}.objects.all()})
+
+def {{modelo.get_nombre_vista_nuevo}}(request):
+    if request.method=="POST":
+        form = {{modelo.get_nombre_formulario}}(request.POST)
+        if form.is_valid():
+            form.save()
+            return HttpResponseRedirect(reverse('{{modelo.get_name_url}}'))
+    else:
+        form = {{modelo.get_nombre_formulario}}()
+    return render(request,'{{modelo.get_nombre_nuevo_html}}',{'form':form})
+
+
+def {{modelo.get_nombre_vista_editar}}(request,{{modelo.get_nombre_minuscula}}_id):
+    {{modelo.get_nombre_minuscula}} = {{modelo.get_nombre}}.objects.get(id={{{{modelo.get_nombre_minuscula}}_id}}))
+    if request.method=="POST":
+        form = {{modelo.get_nombre_formulario}}(request.POST)
+        if form.is_valid():
+            {{modelo.get_nombre_minuscula}}.set_datos(form.save(commit=False))
+            return HttpResponseRedirect(reverse('{{modelo.get_name_url}}'))
+    else:
+        form = {{modelo.get_nombre_formulario}}(instance={{modelo.get_nombre_minuscula}})
+    return render(request,'{{modelo.get_nombre_editar_html}}',{'form':form,"{{modelo.get_nombre_minuscula}}":{{modelo.get_nombre_minuscula}}})
+
+

@@ -1,0 +1,56 @@
+{% templatetag openblock %}  extends 'home_index.html' {% templatetag closeblock %}
+{% templatetag openblock %}  load staticfiles {% templatetag closeblock %}
+
+{% templatetag openblock %}block {{modelo.get_app.get_nombre_menu}} {% templatetag closeblock %}
+active
+{% templatetag openblock %}endblock{% templatetag closeblock %}
+
+{% if not modelo.get_app.solo_hay_un_modelo_que_generar%}
+    {% templatetag openblock %}block {{modelo.get_nombre_block_index}}{% templatetag closeblock %}
+    active
+    {% templatetag openblock %}endblock{% templatetag closeblock %}
+{%endif%}
+
+{% templatetag openblock %}block here{% templatetag closeblock %}
+Nuevo {{modelo.get_nombre_minuscula}}
+{% templatetag openblock %}endblock{% templatetag closeblock %}
+
+{% templatetag openblock %}block list_here{% templatetag closeblock %}
+    <li>{{modelo.get_app.get_nombre_presentacion}}</li>
+    <li><a href="{% templatetag openblock %} url '{{modelo.get_name_url_lista}}' {% templatetag closeblock %}">Lista de {{modelo.get_nombre_plural}}</a></li>
+    <li>Nuevo {{modelo.get_nombre_minuscula}}</li>
+{% templatetag openblock %}endblock{% templatetag closeblock %}
+
+
+{% templatetag openblock %} block contenido {% templatetag closeblock %}
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+         <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>{% templatetag openblock %}block titulo {% templatetag closeblock %}Crear {{modelo.get_nombre_minuscula}}{% templatetag openblock %}endblock{% templatetag closeblock %}</h5>
+                </div>
+                <div class="ibox-content">
+                    <form class="form-horizontal" method="post">
+                        {% templatetag openblock %} include 'home_form_errors.html' {% templatetag closeblock %}
+                        {% templatetag openblock %} csrf_token {% templatetag closeblock %}
+
+                        {% for variable in modelo.get_variables%}
+                        <div class="form-group"><label class="col-lg-2 control-label">{{variable.get_nombre_tabla}}</label>
+                            <div class="col-lg-10">
+                                {% templatetag openvariable %}form.{{variable.get_nombre}}{% templatetag closevariable %}
+                            </div>
+                        </div>
+                        {%endfor%}
+                        <div class="form-group">
+                            <div class="col-lg-offset-2 col-lg-10">
+                                <button class="btn btn-sm btn-white center-block" type="submit">{% templatetag openblock %} block btn {% templatetag closeblock %}Crear{% templatetag openblock %}endblock{% templatetag closeblock %}</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% templatetag openblock %} endblock {% templatetag closeblock %}
