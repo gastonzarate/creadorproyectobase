@@ -1,0 +1,7 @@
+
+from django import forms
+from {{app.get_nombre_minuscula}}.models import *
+
+{% for modelo in app.get_modelos %}
+{%include 'py/forms_modelo.txt' %}
+{%endfor%}

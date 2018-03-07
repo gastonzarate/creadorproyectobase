@@ -1,0 +1,32 @@
+{% if modelo.es_detalle %}
+def {{modelo.get_nombre_vista_detalle}}(request,id_{{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}):
+    {{modelo.get_modelo_padre_detalle.get_nombre_minuscula}} = {{modelo.get_modelo_padre_detalle.get_nombre}}.objects.get(id=id_{{modelo.get_modelo_padre_detalle.get_nombre_minuscula}})
+    if request.method=="POST":
+        return HttpResponseRedirect(reverse('{{modelo.get_modelo_padre_detalle.get_name_url}}'))
+    return render(request,'{{modelo.get_nombre_detalle}}',{'{{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}':{{modelo.get_modelo_padre_detalle.get_nombre_minuscula}},'form':{{modelo.get_nombre_formulario}}()})
+{%else%}
+def {{modelo.get_nombre_vista_lista}}(request):
+    return render(request, "lista_{{modelo.get_nombre_plural}}.html", {"{{modelo.get_nombre_plural}}": {{modelo.get_nombre}}.objects.all()})
+
+def {{modelo.get_nombre_vista_nuevo}}(request):
+    if request.method=="POST":
+        form = {{modelo.get_nombre_formulario}}(request.POST)
+        if form.is_valid():
+            form.save()
+            return HttpResponseRedirect(reverse('{{modelo.get_name_url}}'))
+    else:
+        form = {{modelo.get_nombre_formulario}}()
+    return render(request,'{{modelo.get_nombre_nuevo_html}}',{'form':form {% for variable in modelo.get_variables %} {% if variable.get_tipo.es_foreingkey %}{% with modelo=variable.get_modelo%},'{{modelo.get_nombre_formulario_ajax}}':{{modelo.get_nombre_formulario}}{% endwith %}{%endif%}{% endfor %}})
+
+
+def {{modelo.get_nombre_vista_editar}}(request,{{modelo.get_nombre_minuscula}}_id):
+    {{modelo.get_nombre_minuscula}} = {{modelo.get_nombre}}.objects.get(id={{modelo.get_nombre_minuscula}}_id))
+    if request.method=="POST":
+        form = {{modelo.get_nombre_formulario}}(request.POST)
+        if form.is_valid():
+            {{modelo.get_nombre_minuscula}}.set_datos(form.save(commit=False))
+            return HttpResponseRedirect(reverse('{{modelo.get_name_url}}'))
+    else:
+        form = {{modelo.get_nombre_formulario}}(instance={{modelo.get_nombre_minuscula}})
+    return render(request,'{{modelo.get_nombre_editar_html}}',{'form':form,"{{modelo.get_nombre_minuscula}}":{{modelo.get_nombre_minuscula}}{% for variable in modelo.get_variables %} {% if variable.get_tipo.es_foreingkey %}{% with modelo=variable.get_modelo%},'{{modelo.get_nombre_formulario_ajax}}':{{modelo.get_nombre_formulario}}{% endwith %}{%endif%}{% endfor %}})
+{%endif%}

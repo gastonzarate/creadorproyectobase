@@ -1,0 +1,23 @@
+class {{modelo.get_nombre}}(models.Model):
+    {% for variable in modelo.get_variables %}
+    {{variable.get_nombre}} = models.{{variable.get_tipo}}({{variable.get_caracteristicas}})
+    {%endfor%}
+    {% for variable in modelo.get_variables %}
+    {% if forloop.first %}
+    def __str__(self):
+        return self.{{variable.get_nombre}}
+    {%endif%}
+    def get_{{variable.get_nombre}}(self):
+        return self.{{variable.get_nombre}}
+
+    def set_{{variable.get_nombre}}(self,{{variable.get_nombre}}):
+        self.{{variable.get_nombre}}={{variable.get_nombre}}
+        self.save()
+    {%endfor%}
+
+    def set_datos(self,{{modelo.get_nombre_minuscula}}):
+        {% for variable in modelo.get_variables %}
+        self.{{variable.get_nombre}} = {{modelo.get_nombre_minuscula}}.{{variable.get_nombre}}
+        {%endfor%}
+        self.save()
+

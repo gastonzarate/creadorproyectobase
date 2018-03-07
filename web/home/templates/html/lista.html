@@ -1,3 +1,4 @@
+
 {% templatetag openblock %}  extends 'home_index.html' {% templatetag closeblock %}
 {% templatetag openblock %}  load staticfiles {% templatetag closeblock %}
 
@@ -35,7 +36,7 @@ Lista de {{modelo.get_nombre_plural}}
             <div class="ibox float-e-margins">
                 <div class="row">
                     <div class="col-xs-4 col-md-1 pull-right text-center">
-                        <small>Nuevo Particular</small>
+                        <small>Nuevo {{modelo.get_nombre_plural}}</small>
                     </div>
                 </div>
                 <div class="row">
@@ -63,9 +64,9 @@ Lista de {{modelo.get_nombre_plural}}
                                  {% templatetag openblock %} for {{modelo.get_nombre_minuscula}} in {{modelo.get_nombre_plural}} {% templatetag closeblock %}
                                     <tr onClick="window.location.href='{% templatetag openblock %} url '{{modelo.get_name_url_editar }}' {{modelo.get_nombre_minuscula}}_id={{modelo.get_nombre_minuscula}}.id {% templatetag closeblock %}';">
                                         {% for variable in modelo.get_variables%}
-                                            <td>{% templatetag openvariable %}{{{modelo.get_nombre_minuscula}}.get_{{variable.get_nombre}}{{% templatetag closevariable %}</td>
+                                            <td>{% templatetag openvariable %}{{modelo.get_nombre_minuscula}}.get_{{variable.get_nombre}}{% templatetag closevariable %}</td>
                                         {%endfor%}
-                                        <td><button id="{% templatetag openvariable %}{{{modelo.get_nombre_minuscula}}.id{% templatetag closevariable %}" class="btn btn-xs btn-danger btn-outline btn-eliminar"><i class="fa fa-trash fa-2x"></i></button></td>
+                                        <td><button id="{% templatetag openvariable %}{{modelo.get_nombre_minuscula}}.id{% templatetag closevariable %}" class="btn btn-xs btn-danger btn-outline btn-eliminar"><i class="fa fa-trash fa-2x"></i></button></td>
                                     </tr>
                                  {% templatetag openblock %} endfor {% templatetag closeblock %}
                             </tbody>
@@ -83,9 +84,9 @@ Lista de {{modelo.get_nombre_plural}}
         </div>
     </div>
 </div>
-{{% templatetag openblock %}endblock{% templatetag closeblock %}
+{% templatetag openblock %}endblock{% templatetag closeblock %}
 
-{{% templatetag openblock %}block javascript_custom {% templatetag closeblock %}
+{% templatetag openblock %}block javascript_custom {% templatetag closeblock %}
 <script src="{% templatetag openblock %} static 'inspinia2/js/plugins/sweetalert/sweetalert.min.js' {% templatetag closeblock %}"></script>
 <script src="{% templatetag openblock %} static 'inspinia2/js/plugins/footable/footable.all.min.js' {% templatetag closeblock %}"></script>
 <script>
@@ -95,10 +96,10 @@ Lista de {{modelo.get_nombre_plural}}
         $('.footable2').footable();
 
         $("#btn-eliminar").click(function(){
-            id = this.id;
+            let id = this.id;
             if(id){
               swal({
-                title: "¿Esta seguro que desea elimnar este registro?",
+                title: "¿Esta seguro que desea eliminar este registro?",
                 text: "No podra volver a acceder a esta informacion",
                 type: "warning",
                 showCancelButton: true,
@@ -120,7 +121,7 @@ Lista de {{modelo.get_nombre_plural}}
         function borrar_{{modelo.get_nombre_minuscula}}(id){
             let request = $.ajax({
                 type: "GET",
-                url: "{% templatetag openblock %} url '{{modelo.get_name_url_eliminar}}' {% templatetag openblock %}",
+                url: "{% templatetag openblock %} url '{{modelo.get_name_url_eliminar}}' {% templatetag closeblock %}",
                 data:{
                     "id": id
                 },
@@ -136,4 +137,4 @@ Lista de {{modelo.get_nombre_plural}}
     }
     });
 </script>
-{%endblock%}
+{% templatetag openblock %}endblock{% templatetag openblock %}

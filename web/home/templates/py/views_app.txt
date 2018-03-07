@@ -1,0 +1,13 @@
+
+from django.http import HttpResponseRedirect
+from django.shortcuts import render
+from django.urls import reverse
+from {{app.get_nombre_minuscula}}.forms import *
+from {{app.get_nombre_minuscula}}.models import
+
+{% for modelo in app.get_modelos %}
+    {% if not modelo.no_se_debe_generar%}
+#-----------------Vistas de {{modelo.get_nombre_plural}}-----------------
+{% include 'py/views_modelo.txt'%}
+    {%endif%}
+{%endfor%}

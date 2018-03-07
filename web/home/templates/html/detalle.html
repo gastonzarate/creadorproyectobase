@@ -1,0 +1,170 @@
+
+{% templatetag openblock %}  extends 'home_index.html' {% templatetag closeblock %}
+{% templatetag openblock %}  load staticfiles {% templatetag closeblock %}
+
+{% templatetag openblock %}block {{modelo.get_app.get_nombre_menu}} {% templatetag closeblock %}
+active
+{% templatetag openblock %}endblock{% templatetag closeblock %}
+
+{% if not modelo.get_app.solo_hay_un_modelo_que_generar%}
+    {% templatetag openblock %}block {{modelo.get_modelo_padre_detalle.get_nombre_block_index}}{% templatetag closeblock %}
+    active
+    {% templatetag openblock %}endblock{% templatetag closeblock %}
+{%endif%}
+
+{% templatetag openblock %}block here{% templatetag closeblock %}
+Detalle {{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}
+{% templatetag openblock %}endblock{% templatetag closeblock %}
+
+{% templatetag openblock %}block list_here{% templatetag closeblock %}
+    <li>{{modelo.get_app.get_nombre_presentacion}}</li>
+    <li><a href="{% templatetag openblock %} url '{{modelo.get_modelo_padre_detalle.get_name_url}}' {% templatetag closeblock %}">Lista de {{modelo.get_modelo_padre_detalle.get_nombre_plural}}</a></li>
+    <li>Detalle {{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}</li>
+{% templatetag openblock %}endblock{% templatetag closeblock %}
+
+
+{% templatetag openblock %} block contenido {% templatetag closeblock %}
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+         <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Agregar detalle a {{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}</h5>
+                </div>
+                <div class="ibox-content">
+                    {% include 'html/popup_modelo.html' %}
+                    {% include 'html/formulario_modelo.html' %}
+                    <div class="form-group">
+                        <div class="col-lg-12">
+                            <button class="btn btn-sm btn-white center-block btn-agregar" id="btn-agregar">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+         <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Detalles de {{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}</h5>
+                </div>
+                <div class="ibox-content">
+                    <div class="table-responsive">
+                        <table id="detalles" class="footable table table-stripped" data-page-size="8" data-filter=#filter>
+                            <thead>
+                                <tr>
+                                    {% for variable in modelo.get_variables%}
+                                    <th>{{variable.get_nombre|capfirst}}</th>
+                                    {%endif%}
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% templatetag openblock %} for detalle in {{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}.get_detalles {% templatetag closeblock %}
+                                <tr id="detalle-{% templatetag openvariable %}detalle.id{% templatetag closevariable %}">
+                                    {% for variable in modelo.get_variables%}
+                                    {% if forloop.first %}
+                                    <td>
+                                        <button aria-hidden="true" data-dismiss="alert" class="close" id="btn-{% templatetag openvariable %}detalle.id{% templatetag closevariable %}" type="button">×</button>
+                                                    {{detalle.get_servicio.get_nombre}}
+                                    </td>
+                                    {%else%}
+                                    <td>{% templatetag openblock %} if detalle.get_{{variable.get_nombre}}{% templatetag closeblock %}{% templatetag openvariable %}detalle.get_{{variable.get_nombre}}{% templatetag closevariable %}{% templatetag openblock %}else{% templatetag closeblock %}---{% templatetag openblock %}endif{% templatetag closeblock %}</td>
+                                    {%endif%}
+                                    {%endfor%}
+                                </tr>
+                            {% templatetag openblock %} endfor{% templatetag closeblock %}
+                                <tr>
+                                    {% for variable in modelo.get_variables%}
+                                    {% if forloop.first %}
+                                    <td><b>TOTAL</b></td>
+                                    {%else%}
+                                    <td>---</td>
+                                    {%endif%}
+                                    {% if forloop.last%}
+                                    <td><b>$<span id="total">{% templatetag openvariable %}{{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}.total{% templatetag closevariable %}</span></b></td>
+                                    {%endif%}
+                                    {%endfor%}
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="col-lg-12 text-center">
+                            <a class="btn btn-sm btn-success" id="btn-finalizar" href="{% templatetag openblock %} url '{{modelo.get_modelo_padre_detalle.get_name_url}}' {% templatetag closeblock %}">Finalizar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% templatetag openblock %}  endblock {% templatetag closeblock %}
+
+{% templatetag openblock %}  block javascript_custom {% templatetag closeblock %}
+<!-- Sweet alert -->
+<script src="{% templatetag openblock %}  static 'inspinia2/js/plugins/select2/select2.full.min.js' {% templatetag closeblock %} "></script>
+<script src="{% templatetag openblock %}  static 'inspinia2/js/plugins/sweetalert/sweetalert.min.js' {% templatetag closeblock %} "></script>
+
+<script>
+$(document).ready(function(){
+
+    function getTotal(numero){
+        total = parseFloat($("#total").html());
+        total = total +numero;
+        return total;
+    }
+
+
+    $("#btn-agregar").click(function(){
+        {% for variable in modelo.get_variables%}
+        let {{variable.get_nombre}} = $("#id_{{variable.get_nombre}}").val();
+        {% endfor%}
+        let request = $.ajax({
+                    type: "GET",
+                    url: "{% templatetag openblock %} url '{{modelo.get_name_url_ajax_agregar_detalle}}' {% templatetag closeblock %}",
+                    data:{
+                        "id_{{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}": {% templatetag openvariable %}{{modelo.get_modelo_padre_detalle.get_nombre_minuscula}}.id{% templatetag closevariable %},
+                        {% for variable in modelo.get_variables%}
+                        "{{variable.get_nombre}}": {{variable.get_nombre}} {% if forloop.last%},{%endfor%}
+                        {%endfor%}
+                    },
+                });
+                request.done(function(response){
+                    if (response.exito){
+                            let fila = '<tr id="detalle-'+response.id+'">{% for variable in modelo.get_variables%}{% if forloop.first%}<td><button aria-hidden="true" data-dismiss="alert" class="close" id="btn-'+response.id+'" type="button">×</button>'+servicio_nombre +'</td>{%else%}<td>'+{{variable.get_nombre}}+'</td>{%endif%}</tr>';
+                            $("#detalles tbody").prepend(fila);
+                            $("#total").html(getTotal(parseFloat(response.subtotal)));
+                            {% for variable in modelo.get_variables %}
+                            $("#id_{{variable.get_nombre}}").val("");
+                            {%endfor%}
+                    }
+                })
+    });
+
+    $(document).on("click",".close",function(){
+            let id = $(this).parent().parent().attr("id").split("-")[1];
+            let request = $.ajax({
+                type:"GET",
+                url:"{% templatetag openblock %} url '{{modelo.get_name_url_eliminar}}' {% templatetag closeblock %}",
+                data:{
+                    "id":id
+                }
+            })
+            request.done(function(response){
+                if(response.exito){
+                    $("#detalle-"+id).remove();
+                    $("#total").html(getTotal(-parseFloat(response.subtotal)));
+                }else{
+                    swal({
+                    title: "No se ha logrado borrar el detalle",
+                    text: "Por favor intentelo nuevamente o comuniquese con el administrador."
+                });
+                }
+            })
+        });
+
+});
+</script>
+
+{% templatetag openblock %}   endblock {% templatetag openblock %}

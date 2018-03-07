@@ -45,12 +45,6 @@ INSTALLED_APPS = [
     #Aplicaciones propias
     'accounts',
     'home',
-    #django-analytical
-    'analytical',
-    # Login social
-    'social_django',
-    # Amazon S3
-    's3direct',
 ]
 
 

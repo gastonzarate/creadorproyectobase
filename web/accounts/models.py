@@ -29,9 +29,6 @@ class UserManager(BaseUserManager):
         user.set_password(password)
         user.save(using=self._db)
 
-        if email!=None and  len(email)>3 and user.verify_email:
-            email_welcome(user)
-
         return user
 
     def create_user(self, username, email=None, password=None, **extra_fields):

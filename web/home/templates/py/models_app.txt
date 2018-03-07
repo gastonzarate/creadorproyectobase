@@ -1,0 +1,6 @@
+
+from django.db import models
+
+{%for modelo in app.get_modelos%}
+{%include 'py/models_modelo.txt'%}
+{%endfor%}

@@ -1,0 +1,61 @@
+
+def {{modelo.get_nombre_vista_eliminar}}(request):
+    id=request.GET.get("id")
+    {{modelo.get_nombre_minuscula}} = {{modelo.get_nombre}}.objects.get(id=id)
+    {% if modelo.es_detalle%}
+    subtotal = {{modelo.get_nombre_minuscula}}.subtotal()
+    {%endif%}
+    {{modelo.get_nombre_minuscula}}.delete()
+    return JsonResponse({"exito":True{% if modelo.es_detalle%},"subtotal":subtotal{%endif%}})
+
+
+{%for variable in modelo.get_variables_foreignkey%}
+{% if modelo.es_detalle%}
+def {{variable.get_modelo_foreignkey.get_nombre_vista_ajax_nuevo}}(request):
+    exito = False
+    id_detalle=""
+    subtotal = 0
+    if request.method=="POST":
+        form = {{modelo.get_nombre_formulario}}
+        if form.is_valid():
+            detalle = form.save()
+            id_detalle=detalle.id
+            subtotal = detalle.subtotal()
+            exito=True
+    return JsonResponse({"id":id_detalle,"exito":exito,"subtotal":subtotal})
+{%else%}
+def {{variable.get_modelo_foreignkey.get_nombre_vista_ajax_nuevo}}(request):
+    exito = False
+    id = ""
+    nombre=""
+    if request.method=="POST":
+        form = {{variable.get_modelo_foreignkey.get_nombre_formulario}}(request.POST)
+        if form.is_valid():
+            objecto = form.save()
+            id = objeto.id
+            nombre = objecto.__str__()
+            exito = True
+    return JsonResponse({"id":id,"exito":exito,"nombre":nombre})
+
+{%endif%}
+
+    {% if variable.get_modelo_foreignkey.tiene_hijos %}
+        {%for modelo_hijo in variable.get_modelo_foreignkey.hijos_organizados%}
+
+def {{modelo_hijo.get_nombre_vista_ajax_buscar}}_{{variable.get_modelo_foreignkey.get_nombre_minuscula}}(request):
+    exito = False
+            {%for modelo_hijo_segundo in variable.get_modelo_foreignkey.hijos_organizados%}
+            {% if forloop.counter <= forloop.parentloop.counter %}
+    {{modelo_hijo_segundo.get_nombre_minuscula}}_id = request.GET.get("{{modelo_hijo_segundo.get_nombre_minuscula}}_id")
+            {%endif%}
+            {%endfor%}
+    objetos = {{variable.get_modelo_foreignkey.get_nombre}}.objects.filter({%for modelo_hijo_segundo in variable.get_modelo_foreignkey.hijos_organizados%}{% if forloop.counter <= forloop.parentloop.counter %}{{modelo_hijo_segundo.get_nombre_minuscula}}_id={{modelo_hijo_segundo.get_nombre_minuscula}}_id{% if forloop.counter < forloop.parentloop.counter %},{%endif%}{%endif%}{%endfor%})
+    options = "<option>---</option>"
+    for {{modelo_hijo.get_nombre_minuscula}} in objetos:
+        options += '<option value="%i">%s</option>' % ({{modelo_hijo.get_nombre_minuscula}}.id, {{modelo_hijo.get_nombre_minuscula}}.__str__())
+    return JsonResponse({"options": options})
+
+        {%endfor%}
+    {%endif%}
+{% endfor %}
+

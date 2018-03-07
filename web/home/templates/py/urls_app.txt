@@ -1,0 +1,14 @@
+
+from django.conf.urls import url
+from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth.decorators import login_required
+from {{app.get_nombre_minuscula}}.views import *
+from {{app.get_nombre_minuscula}}.ajax import *
+
+urlpatterns = [
+    {% for modelo in app.get_modelos %}
+        {% if not modelo.se_debe_generar %}
+            {% include 'py/urls_modelo.txt' %}
+        {%endif%}
+    {%endfor%}
+]

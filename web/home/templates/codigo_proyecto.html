@@ -1,0 +1,154 @@
+{% extends 'home_index.html' %}
+{% load staticfiles %}
+
+{% block head %}
+    {{block.super}}
+   <!-- Sweet Alert -->
+    <link href="{% static 'inspinia2/css/plugins/codemirror/codemirror.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia2/css/plugins/codemirror/ambiance.css' %}" rel="stylesheet">
+{% endblock%}
+
+
+{%block here%}
+{{proyecto}}
+{%endblock%}
+
+{%block list_here%}
+<li>Lista de proyectos</li>
+<li>{{proyecto}}</li>
+{%endblock%}
+
+{%block contenido%}
+   <div class="wrapper wrapper-content  animated fadeInRight">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="ibox ">
+                        <div class="ibox-title">
+                            <h5>Codigo</h5>
+                        </div>
+                        <div class="ibox-content">
+
+
+                            {% for app in proyecto.get_apps %}
+                            <h3>Home index de {{app}}</h3>
+                            <textarea id="code_home_index_{{app.id}}">
+                                {{app.get_codigo_home_index}}
+                            </textarea>
+                            <h3>Models de {{app}}</h3>
+                            <textarea id="code_models_{{app.id}}" >
+                                {{app.get_codigo_models}}
+                            </textarea>
+                            <h3>Views de {{app}}</h3>
+                            <textarea id="code_views_{{app.id}}" >
+                                {{app.get_codigo_views}}
+                            </textarea>
+                            <h3>Ajax de {{app}}</h3>
+                            <textarea id="code_ajax_{{app.id}}" >
+                                {{app.get_codigo_ajax}}
+                            </textarea>
+                            <h3>Forms de {{app}}</h3>
+                            <textarea id="code_forms_{{app.id}}" >
+                                {{app.get_codigo_forms}}
+                            </textarea>
+                            <h3>Urls de {{app}}</h3>
+                            <textarea id="code_urls_{{app.id}}" >
+                                {{app.get_codigo_urls}}
+                            </textarea>
+
+                                {%for modelo in app.get_modelos %}
+                                {% modelo.es_detalle %}
+                                <h4>Detalle de {{modelo}}</h4>
+                                <textarea id="code_detalle_{{modelo.id}}" >
+                                    {{modelo.get_codigo_nuevo}}
+                                </textarea>
+                                {%else%}
+                                <h4>Nuevo de {{modelo}}</h4>
+                                <textarea id="code_nuevo_{{modelo.id}}" >
+                                    {{modelo.get_codigo_nuevo}}
+                                </textarea>
+                                <h4>Editar de {{modelo}}</h4>
+                                <textarea id="code_editar_{{modelo.id}}" >
+                                    {{modelo.get_codigo_editar}}
+                                </textarea>
+                                <h4>Lista de {{modelo}}</h4>
+                                <textarea id="code_lista__{{modelo.id}}" >
+                                    {{modelo.get_codigo_lista}}
+                                </textarea>
+                                {%endif%}
+                                {%endfor%}
+                            {%endfor%}
+                        {%endblock%}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{%block javascript_custom %}
+<!-- CodeMirror -->
+<script src="{% static 'inspinia2/js/plugins/codemirror/codemirror.js' %}"></script>
+<script src="{% static 'inspinia2/js/plugins/codemirror/mode/javascript/javascript.js'%}"></script>
+
+
+<script>
+     $(document).ready(function(){
+        {% for app in proyecto.get_apps %}
+            var editor_one = CodeMirror.fromTextArea(document.getElementById("code_home_index_{{app.id}}"), {
+                 lineNumbers: true,
+                 matchBrackets: true,
+                 styleActiveLine: true,
+                 theme:"ambiance"
+             });
+             var editor_one = CodeMirror.fromTextArea(document.getElementById("code_views_{{app.id}}"), {
+                 lineNumbers: true,
+                 matchBrackets: true,
+                 styleActiveLine: true,
+                 theme:"ambiance"
+             });
+             var editor_one = CodeMirror.fromTextArea(document.getElementById("code_models_{{app.id}}"), {
+                 lineNumbers: true,
+                 matchBrackets: true,
+                 styleActiveLine: true,
+                 theme:"ambiance"
+             });
+             var editor_one = CodeMirror.fromTextArea(document.getElementById("code_ajax_{{app.id}}"), {
+                 lineNumbers: true,
+                 matchBrackets: true,
+                 styleActiveLine: true,
+                 theme:"ambiance"
+             });
+             var editor_one = CodeMirror.fromTextArea(document.getElementById("code_forms_{{app.id}}"), {
+                 lineNumbers: true,
+                 matchBrackets: true,
+                 styleActiveLine: true,
+                 theme:"ambiance"
+             });
+             var editor_one = CodeMirror.fromTextArea(document.getElementById("code_urls_{{app.id}}"), {
+                 lineNumbers: true,
+                 matchBrackets: true,
+                 styleActiveLine: true,
+                 theme:"ambiance"
+             });
+            {%for modelo in app.get_modelos %}
+                 var editor_one = CodeMirror.fromTextArea(document.getElementById("code_nuevo_{{modelo.id}}"), {
+                     lineNumbers: true,
+                     matchBrackets: true,
+                     styleActiveLine: true,
+                     theme:"ambiance"
+                 });
+                 var editor_one = CodeMirror.fromTextArea(document.getElementById("code_editar_{{modelo.id}}"), {
+                     lineNumbers: true,
+                     matchBrackets: true,
+                     styleActiveLine: true,
+                     theme:"ambiance"
+                 });
+                 var editor_one = CodeMirror.fromTextArea(document.getElementById("code_lista__{{modelo.id}}"), {
+                     lineNumbers: true,
+                     matchBrackets: true,
+                     styleActiveLine: true,
+                     theme:"ambiance"
+                 });
+            {%endfor%}
+        {%endfor%}
+    });
+</script>
+{%endblock%}

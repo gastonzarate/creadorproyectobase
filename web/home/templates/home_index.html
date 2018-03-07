@@ -1,5 +1,4 @@
 {% load staticfiles %}
-{% load google_analytics %}
 <!DOCTYPE html>
 <html>
 <head>
@@ -17,136 +16,16 @@
     <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}" />
 
     {% endblock %}
-    {% google_analytics %}
 </head>
 
 <body class="skin-1">
     <div id="wrapper">
-        <nav class="navbar-default navbar-static-side" role="navigation">
-            <div class="sidebar-collapse">
-                <ul class="nav metismenu" id="side-menu">
-                    <li class="nav-header">
-                        <div class="dropdown profile-element">
-                            <span>
-                                {%if photo%}
-                                 <img alt="Profile" class="img-circle" src="{{photo}}" style="height: 48px; width: 48px" />
-                                {%else%}
-                                <i class="fa fa-user fa-3x text-white"></i>
-                                {%endif%}
-                            </span>
-                            <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                            <span class="clear">
-                                <span class="block m-t-xs">
-                                    <strong class="font-bold">{{full_name}}</strong>
-                                </span>
-                                <span class="text-muted text-xs block">{{plan}}<b class="caret"></b></span>
-                            </span>
-                            </a>
-                            <ul class="dropdown-menu animated fadeInRight m-t-xs">
-                                <!--<li><a href="{% url 'pay_plans' %}">Suscripción</a></li>-->
-                                <li><a href="{% url 'profile' %}">Ajustes Perfil</a></li>
-                                <li class="divider"></li>
-                                <li><a href="{% url 'logout_page' %}">Salir</a></li>
-                            </ul>
-                        </div>
-                        <div class="logo-element">
-                            <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                                AT
-                            </a>
-                        </div>
-                    </li>
-                    <li class="{% block cliente %} {% endblock %}">
-                        <a  href="{% url 'turn_search' %}">
-                            <i class="fa fa-search"></i>
-                            <span class="nav-label">Buscar Personas</span>
-                        </a>
-                    </li>
-                    <li class="{% block home %} {% endblock %}">
-                        <a  href="{% url 'turn_home' %}">
-                            <i class="fa fa-home"></i>
-                            <span class="nav-label">Inicio</span>
-                        </a>
-                    </li>
-                    <li class="{% block turnos %} {% endblock %}">
-                        <a  href="#">
-                            <i class="fa fa-calendar"></i>
-                            <span class="nav-label">Mi Agenda</span>
-                            <span class="fa arrow"></span>
-                        </a>
-                        <ul class="nav nav-second-level collapse {% block turnos_in %} {% endblock %}">
-                            <li class="{% block turnos_hoy %} {% endblock %}"><a href="{% url 'turn_now' %}">De hoy</a></li>
-                            <li class="{% block turnos_todos %} {% endblock %}"><a href="{% url 'turn_all' %}">Del mes</a></li>
-                        </ul>
-                    </li>
-                    <li class="{% block servicios %} {% endblock %}">
-                        <a  href="{% url 'turn_services_all' %}">
-                            <i class="fa fa-globe"></i>
-                            <span class="nav-label">Mis Servicios</span>
-                        </a>
-                    </li>
-                    <!--<li class="{% block ubicacion %} {% endblock %}">-->
-                        <!--<a  href="{% url 'turn_services_all' %}">-->
-                            <!--<i class="fa fa-map-marker"></i>-->
-                            <!--<span class="nav-label">Mi Ubicación</span>-->
-                        <!--</a>-->
-                    <!--</li>-->
-                    <li class="{% block configuracion %} {% endblock %}">
-                        <a  href="{% url 'turn_entity_edit' %}">
-                            <i class="fa fa-cog"></i>
-                            <span class="nav-label">Configuraciones</span>
-                        </a>
-                    </li>
-                    <li class="{% block soporte %} {% endblock %}">
-                        <a  href="{% url 'support' %}">
-                            <i class="fa fa-support"></i>
-                            <span class="nav-label">Soporte</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
     <div id="page-wrapper" class="gray-bg">
-        <div class="row border-bottom">
-            <nav class="navbar navbar-static-top white-bg" role="navigation" style="margin-bottom: 0">
-                <div class="navbar-header">
-                    <a id="side-nav" class="navbar-minimalize minimalize-styl-2 btn btn-primary" href="#">
-                        <i class="fa fa-bars"></i>
-                    </a>
-                </div>
-                <ul class="nav navbar-top-links navbar-right">
-                    <li>
-                        <span>
-                            <a href="{% url 'turn_my_page' %}" class="no-paddings no-margins" >
-                                <span class="btn btn-success" style="margin-right: 15px;">Mi Pagina</span>
-                            </a>
-                        </span>
-                    </li>
-                    {% if plan_inicia %}
-                    <li>
-                        <span>
-                            <a href="{% url 'pay_plans' %}" class="no-paddings no-margins" >
-                                <span class="btn btn-danger" style="margin-right: 15px;">Mejorar Cuenta</span>
-                            </a>
-                        </span>
-                    </li>
-                    {% endif %}
-                    <li>
-                        <span class="m-r-sm text-muted welcome-message">  Bienvenido {{name}}!</span>
-                    </li>
-                    <li>
-                        <a href="{% url 'logout_page' %}">
-                            <i class="fa fa-sign-out"></i> Salir
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
          <div class="row wrapper border-bottom white-bg page-heading">
             <div class="col-lg-10">
                 <h2>{% block here %}Here{% endblock %}</h2>
                 <ol class="breadcrumb">
                     <li>
-                        <a href="{% url 'turn_all' %}">Inicio</a>
                     </li>
                     {%block list_here %}
                     <li>

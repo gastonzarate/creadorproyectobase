@@ -1,0 +1,9 @@
+
+from {{app.get_nombre_minuscula}}.models import *
+from django.http import JsonResponse
+
+{% for modelo in app.get_modelos %}
+    {% if not modelo.se_debe_generar %}
+{%include 'py/ajax_modelo.txt' %}
+    {%endif%}
+{%endfor%}

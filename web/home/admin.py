@@ -18,5 +18,7 @@ from home.models import *
 # admin.site.register(Cliente,AdminCliente)
 # admin.site.register(Grupo,AdminGrupo)
 
-admin.site.register(Contact)
-admin.site.register(Motive)
+admin.site.register(Proyecto)
+admin.site.register(App)
+admin.site.register(Modelo)
+admin.site.register(Variable)

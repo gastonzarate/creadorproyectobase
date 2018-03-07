@@ -19,6 +19,9 @@ from django.contrib import admin
 from django.views.generic import TemplateView
 
 from django.views.static import serve
+
+from home.views import ListaProyectos
+
 handler404 = 'home.views.handler404'
 
 urlpatterns = [
@@ -28,9 +31,7 @@ urlpatterns = [
     url(r'^admin/', admin.site.urls),
     #Auth Email
     url(r'^accounts/', include('accounts.urls')),
-    # Aws
-    url(r'^s3direct/', include('s3direct.urls')),
     # App Home
-    url(r'^$', TemplateView.as_view(template_name='index.html'), name='index'),
+    url(r'^$', ListaProyectos, name='index'),
     url(r'^',  include('home.urls')),
             ]

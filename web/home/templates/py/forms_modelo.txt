@@ -1,0 +1,21 @@
+class {{modelo.get_nombre_formulario}}(forms.ModelForm):
+    class Meta:
+        model = {{modelo.get_nombre}}
+        fields = [{%for variable in modelo.get_variables%}'{{variable.get_nombre}}'{% if not forloop.last%},{%endif%}{%endfor%}]
+        widgets = {
+        {%for variable in modelo.get_variables%}
+            {% if variable.tiene_widget %}
+            '{{variable.get_nombre}}': forms.{{variable.get_tipo.get_input}}(attrs={"class": "form-control"}),
+            {%endif%}
+        {%endfor%}
+        }
+
+        {% if modelo.tiene_hijos_en_foreignkey %}
+        def __init__(self, *args, **kwargs):
+            super(modelo.get_nombre_formulario}}, self).__init__(*args, **kwargs)
+        {%endif%}
+        {%for variable in modelo.get_variables_foreignkey%}
+        {% if variable.get_modelo_foreignkey.tiene_hijos %}
+            self.fields['{{variable.get_nombre}}'].choices = {{variable.get_modelo_foreignkey.get_nombre}}.objects.none()
+        {%endif%}
+        {%endfor%}

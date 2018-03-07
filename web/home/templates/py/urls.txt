@@ -1,3 +1,0 @@
-url(r'/lista/de/{{modelo.get_nombre_plural}}/$', {% if modelo.es_para_admin %}staff_member_required{%else%}login_required{%endif%}({{modelo.get_nombre_vista_lista}}), name='{{modelo.get_name_url}}'),
-url(r'nuevo/{{modelo.get_nombre_minuscula}}/$', {% if modelo.es_para_admin %}staff_member_required{%else%}login_required{%endif%}({{modelo.get_nombre_vista_nuevo}}), name='{{modelo.get_name_url_nuevo}}'),
-url(r'editar/{{modelo.get_nombre_minuscula}}/(?P<{{modelo.get_nombre_minuscula}}_id>(\d*))/$', {% if modelo.es_para_admin %}staff_member_required{%else%}login_required{%endif%}({{modelo.get_nombre_vista_editar}}), name='{{modelo.get_name_url_editar}}'),

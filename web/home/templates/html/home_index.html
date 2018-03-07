@@ -1,34 +1,37 @@
+
+<!--Menu de navegacion {{app.get_nombre}} -->
 {% if app.es_para_admin %}
     {% templatetag openblock %} if user.is_staff {% templatetag closeblock %}
 {%endif%}
     {% if app.solo_hay_un_modelo_que_generar%}
-        <li class="{% templatetag openblock %} block {{app.get_nombre_menu}} {% templatetag closeblock %} {% templatetag openblock %} endblock {% templatetag closeblock %}">
-            <a  href="{% templatetag openblock %} url '{{app.get_unico_modelo.get_name_url}}' {% templatetag closeblock %}">
-                <i class="fa fa-times"></i>
-                <span class="nav-label">' + {{app.get_nombre}} + '</span>
-            </a>
-        </li>
+<li class="{% templatetag openblock %} block {{app.get_nombre_menu}} {% templatetag closeblock %} {% templatetag openblock %} endblock {% templatetag closeblock %}">
+    <a  href="{% templatetag openblock %} url '{{app.get_unico_modelo.get_name_url}}' {% templatetag closeblock %}">
+        <i class="fa fa-times"></i>
+        <span class="nav-label">{{app.get_nombre}}</span>
+    </a>
+</li>
     {%else%}
-       <li class="{% templatetag openblock %} block  {{app.get_nombre_menu}} {% templatetag openblock %} endblock {% templatetag closeblock %}">
-           <a href="#">
-               <i class="fa fa-times"></i>
-               <span class="nav-label">{{app.get_nombre_presentacion}}</span>
-               <span class="fa arrow"></span>
-               <span class="fa arrow"></span>
-           </a>
-           <ul class="nav nav-second-level collapse {% templatetag openblock %} block {{app.get_nombre_menu}}_in {% templatetag closeblock %} {% templatetag openblock %} endblock {% templatetag closeblock %}">
-           {% for modelo in app.get_modelos %}
-                {% if modelo.es_para_admin %}
-                    {% templatetag openblock %} if user.is_staff {% templatetag closeblock %}
-                {%endif%}
-               <li class="{% templatetag openblock %} block {{modelo.get_nombre_block_index}} {% templatetag closeblock %} {% templatetag openblock %} endblock {% templatetag closeblock %}"><a href="{% templatetag openblock %} url {{model.get_name_url}} {% templatetag closeblock %}">{{nombre.get_nombre_plural}}</a></li>
-               {% if app.es_para_admin %}
-                    {% templatetag openblock %} endif {% templatetag closeblock %}
-                {%endif%}
-           {%endfor%}
-           </ul>
-       </li>
+<li class="{% templatetag openblock %} block {% templatetag closeblock %} {{app.get_nombre_menu}} {% templatetag openblock %} endblock {% templatetag closeblock %}">
+   <a href="#">
+       <i class="fa fa-times"></i>
+       <span class="nav-label">{{app.get_nombre_presentacion}}</span>
+       <span class="fa arrow"></span>
+       <span class="fa arrow"></span>
+   </a>
+   <ul class="nav nav-second-level collapse {% templatetag openblock %} block {{app.get_nombre_menu}}_in {% templatetag closeblock %} {% templatetag openblock %} endblock {% templatetag closeblock %}">
+   {% for modelo in app.get_modelos %}
+        {% if modelo.es_para_admin %}
+            {% templatetag openblock %} if user.is_staff {% templatetag closeblock %}
+        {%endif%}
+       <li class="{% templatetag openblock %} block {{modelo.get_nombre_block_index}} {% templatetag closeblock %} {% templatetag openblock %} endblock {% templatetag closeblock %}"><a href="{% templatetag openblock %} url '{{modelo.get_name_url}}' {% templatetag closeblock %}">{{nombre.get_nombre_plural}}</a></li>
+       {% if app.es_para_admin %}
+            {% templatetag openblock %} endif {% templatetag closeblock %}
+        {%endif%}
+   {%endfor%}
+   </ul>
+</li>
     {%endif%}
 {% if app.es_para_admin %}
     {% templatetag openblock %} endif {% templatetag closeblock %}
 {%endif%}
+<!--Fin Menu de navegacion {{app.get_nombre}} -->

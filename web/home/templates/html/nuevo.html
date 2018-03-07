@@ -1,3 +1,4 @@
+
 {% templatetag openblock %}  extends 'home_index.html' {% templatetag closeblock %}
 {% templatetag openblock %}  load staticfiles {% templatetag closeblock %}
 
@@ -17,7 +18,7 @@ Nuevo {{modelo.get_nombre_minuscula}}
 
 {% templatetag openblock %}block list_here{% templatetag closeblock %}
     <li>{{modelo.get_app.get_nombre_presentacion}}</li>
-    <li><a href="{% templatetag openblock %} url '{{modelo.get_name_url_lista}}' {% templatetag closeblock %}">Lista de {{modelo.get_nombre_plural}}</a></li>
+    <li><a href="{% templatetag openblock %} url '{{modelo.get_name_url}}' {% templatetag closeblock %}">Lista de {{modelo.get_nombre_plural}}</a></li>
     <li>Nuevo {{modelo.get_nombre_minuscula}}</li>
 {% templatetag openblock %}endblock{% templatetag closeblock %}
 
@@ -31,17 +32,11 @@ Nuevo {{modelo.get_nombre_minuscula}}
                     <h5>{% templatetag openblock %}block titulo {% templatetag closeblock %}Crear {{modelo.get_nombre_minuscula}}{% templatetag openblock %}endblock{% templatetag closeblock %}</h5>
                 </div>
                 <div class="ibox-content">
+                    {% include 'html/popup_modelo.html' %}
                     <form class="form-horizontal" method="post">
                         {% templatetag openblock %} include 'home_form_errors.html' {% templatetag closeblock %}
                         {% templatetag openblock %} csrf_token {% templatetag closeblock %}
-
-                        {% for variable in modelo.get_variables%}
-                        <div class="form-group"><label class="col-lg-2 control-label">{{variable.get_nombre_tabla}}</label>
-                            <div class="col-lg-10">
-                                {% templatetag openvariable %}form.{{variable.get_nombre}}{% templatetag closevariable %}
-                            </div>
-                        </div>
-                        {%endfor%}
+                        {% include 'html/formulario_modelo.html' %}
                         <div class="form-group">
                             <div class="col-lg-offset-2 col-lg-10">
                                 <button class="btn btn-sm btn-white center-block" type="submit">{% templatetag openblock %} block btn {% templatetag closeblock %}Crear{% templatetag openblock %}endblock{% templatetag closeblock %}</button>
@@ -54,3 +49,84 @@ Nuevo {{modelo.get_nombre_minuscula}}
     </div>
 </div>
 {% templatetag openblock %} endblock {% templatetag closeblock %}
+
+{% templatetag openblock %} block javascript_custom {% templatetag closeblock %}
+<!-- Sweet alert -->
+<script src="{% templatetag openblock %} static 'inspinia2/js/plugins/select2/select2.full.min.js' {% templatetag closeblock %}"></script>
+<script src="{% templatetag openblock %} static 'inspinia2/js/plugins/sweetalert/sweetalert.min.js' {% templatetag closeblock %}"></script>
+{% if modelo.get_variables_foreignkey%}
+<script>
+{%for variable in modelo.get_variables_foreignkey%}
+{% with modelo=variable.get_modelo_foreignkey%}
+    $("#btn-nueva-{{modelo.get_nombre_minuscula}}").click(function(){
+        {% for variable in modelo.get_variables %}
+        let {{variable.get_nombre}} = $("#id_{{variable.get_nombre}}").val();
+        {%endfor%}
+        let request = $.ajax({
+                    type: "POST",
+                    url: "{% templatetag openblock %} url '{{modelo.get_name_url_ajax_nuevo}}' {% templatetag closeblock %}",
+                    data:{% templatetag openbrace %}
+                        {% for variable in modelo.get_variables %}
+                        "{{variable.get_nombre}}": {{variable.get_nombre}}{% if not forloop.last%},{%endif%}
+                        {%endfor%}
+                    {% templatetag closebrace %},
+                });
+                request.done(function(response){
+                    if (response.exito){
+                            swal({
+                                title: "Se creo correctamente",
+                                text: "El nuevo registro fue seleccionado."
+                            });
+                            $('#id_{{variable.get_nombre}}').append(new Option(response.nombre,response.id, true, true));
+                            $("#modal-form-{{modelo.get_nombre_minuscula}}").modal('hide');//ocultamos el modal
+                            $('body').removeClass('modal-open');
+                            {% for variable in modelo.get_variables %}
+                            $('#id_{{variable.get_nombre}}').val(" ");
+                            {%endfor%}
+                    }
+
+                })
+
+    });
+
+    {% if variable.get_modelo_foreignkey.tiene_hijos %}
+        {%for modelo_hijo in variable.get_modelo_foreignkey.hijos_organizados%}
+
+        traer{{modelo_hijo.get_nombre}}();
+
+        $('#{{modelo_hijo.get_nombre_minuscula}}-sel').change(function(){
+
+           traer{{modelo_hijo.get_nombre}}();
+
+       });
+
+       function traer{{modelo_hijo.get_nombre}}(){
+
+           let marca = $('.marca-autos').val();
+           if (marca){
+               let request = $.ajax({
+                   type: "GET",
+                   url: "{% templatetag openblock %} url 'get_autos' {% templatetag closeblock %}",
+                   data:{
+                       "marca": marca
+                   },
+               });
+               request.done(function(response){
+                   if(response.cant_autos > 0){
+                       $('#select_autos').html(response.autos);
+                       $('#select_autos').val(seleccionados);
+                       $('#select_autos').trigger("chosen:updated");
+                   }
+
+               })
+           }
+       }
+        {%endfor%}
+    {%endif%}
+
+{%endwith%}
+{% endfor %}
+</script>
+{%endif%}
+{% templatetag openblock %} endblock {% templatetag closeblock %}
+
